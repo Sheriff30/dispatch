@@ -5,6 +5,7 @@ import { TranslocoDirective } from '@jsverse/transloco';
 import { injectClock } from '@/core/live';
 import { bestOrder, DEPOT, lengthOf, type Place, whereabouts } from '@/core/routes';
 import { Logo } from '@/shared/logo';
+import { MadeBy } from '@/shared/made-by';
 import { Preferences } from '@/shared/preferences';
 import { RoadSign } from '@/shared/road-sign';
 import { type Pin, TownMap } from '@/shared/town-map';
@@ -23,7 +24,7 @@ const HURRY = 14;
 
 @Component({
   selector: 'app-landing',
-  imports: [AppButton, Logo, Preferences, RoadSign, RouterLink, TownMap, TranslocoDirective],
+  imports: [AppButton, Logo, MadeBy, Preferences, RoadSign, RouterLink, TownMap, TranslocoDirective],
   templateUrl: './landing.html',
   host: { class: 'flex min-h-dvh flex-col overflow-x-clip' },
 })
