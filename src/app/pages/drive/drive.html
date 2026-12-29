@@ -1,0 +1,95 @@
+<ng-container *transloco="let t">
+  <header class="flex items-center justify-between p-4">
+    <app-logo />
+    <app-preferences />
+  </header>
+  <main class="flex grow flex-col gap-5 px-4 pb-8">
+    @if (run(); as run) {
+      <h1 class="text-lg font-bold text-fg">{{ t('drive.hello', { name: run.name }) }}</h1>
+      @if (next(); as stop) {
+        <app-road-sign>
+          <p class="text-sm font-semibold">{{ t('drive.next', { number: stop.number }) }}</p>
+          <p class="mt-1 text-3xl font-extrabold break-words">
+            <bdi>{{ stop.address }}</bdi>
+          </p>
+          <p class="mt-2 text-lg">
+            <bdi>{{ stop.customer }}</bdi>
+            <span class="ms-3 font-medium">{{ t('drive.parcels', { count: stop.parcels }) }}</span>
+          </p>
+          @if (stop.note) {
+            <p class="mt-3 border-t-2 border-current pt-3 text-base font-medium">
+              <bdi>{{ stop.note }}</bdi>
+            </p>
+          }
+        </app-road-sign>
+        <app-town-map
+          class="h-56 rounded-lg"
+          [label]="t('drive.map')"
+          [pins]="pins()"
+          [routes]="route()"
+          [vans]="van()"
+          [focus]="inView()"
+        />
+        <div class="grid grid-cols-2 gap-3">
+          <button
+            appButton
+            type="button"
+            size="lg"
+            class="h-16! text-lg!"
+            [isBusy]="change.isBusy()"
+            (click)="handleDone(stop, true)"
+          >
+            <svg lucideCheck aria-hidden="true"></svg>
+            {{ t('drive.delivered') }}
+          </button>
+          <button
+            appButton
+            type="button"
+            size="lg"
+            variant="outline"
+            class="h-16! text-lg!"
+            [isBusy]="change.isBusy()"
+            (click)="handleDone(stop, false)"
+          >
+            <svg lucideX aria-hidden="true"></svg>
+            {{ t('drive.missed') }}
+          </button>
+        </div>
+      } @else {
+        <app-road-sign>
+          <p class="text-3xl font-extrabold text-balance">
+            {{ t(waiting() ? 'drive.notYet' : done().length ? 'drive.home' : 'drive.nothing') }}
+          </p>
+          @if (waiting()) {
+            <p class="mt-2 text-lg font-medium">{{ t('board.stops', { count: waiting() }) }}</p>
+          }
+        </app-road-sign>
+      }
+      @if (after().length) {
+        <section>
+          <h2 class="font-bold text-fg">{{ t('drive.after') }}</h2>
+          <ol class="mt-1 flex flex-col">
+            @for (stop of after(); track stop.id; let index = $index) {
+              <li class="flex gap-3 border-b border-border py-2.5 text-fg">
+                <span class="w-5 font-bold">{{ index + 2 }}</span>
+                <span class="min-w-0"
+                  ><bdi class="block font-medium break-words">{{ stop.address }}</bdi
+                  ><bdi class="text-sm text-fg-muted">{{ stop.customer }}</bdi></span
+                >
+              </li>
+            }
+          </ol>
+        </section>
+      }
+      @if (done().length) {
+        <p class="text-fg-muted">{{ t('drive.done', { count: done().length }) }}</p>
+      }
+    } @else if (found.error()) {
+      <app-load-failed (again)="found.reload()" />
+    } @else if (run() === null) {
+      <app-empty class="m-auto" [title]="t('drive.gone')" [text]="t('drive.goneText')" />
+    } @else {
+      <app-spinner class="m-auto size-8 text-accent" />
+    }
+  </main>
+</ng-container>

@@ -1,0 +1,123 @@
+<div *transloco="let t" class="mx-auto flex w-full max-w-6xl flex-col gap-6">
+  <app-page-header [title]="t('nav.orders')" [text]="t('orders.text')">
+    <button appButton type="button" (click)="handleAdd()">
+      <svg lucidePlus aria-hidden="true"></svg>
+      {{ t('orders.add') }}
+    </button>
+  </app-page-header>
+  <div class="flex flex-wrap items-center gap-3">
+    <app-search-box
+      [label]="t('orders.search')"
+      [value]="search()"
+      (searched)="list.change({ search: $event || null })"
+    />
+    <div role="group" class="flex flex-wrap gap-1" [attr.aria-label]="t('orders.status')">
+      @for (each of statuses; track each) {
+        <button
+          appButton
+          type="button"
+          [variant]="each === status() ? 'accent' : 'ghost'"
+          [attr.aria-pressed]="each === status()"
+          (click)="list.change({ status: each || null })"
+        >
+          {{ t(each ? 'status.' + each : 'orders.all') }}
+        </button>
+      }
+    </div>
+  </div>
+  @if (orders.error()) {
+    <app-load-failed (again)="orders.reload()" />
+  } @else if (orders.hasValue() && !shown().length) {
+    <app-empty [title]="t(orders.value().length ? 'orders.none' : 'orders.emptyTitle')"
+      ><svg lucidePackageOpen></svg
+    ></app-empty>
+  } @else {
+    <app-table>
+      <table>
+        <caption class="sr-only">
+          {{
+            t('nav.orders')
+          }}
+        </caption>
+        <thead>
+          <tr>
+            @for (column of columns; track column) {
+              <th scope="col">{{ t('orders.' + column) }}</th>
+            }
+            <th scope="col" class="w-0">
+              <span class="sr-only">{{ t('orders.actions') }}</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (order of shown(); track order.id) {
+            <tr>
+              <td class="font-mono">{{ order.number }}</td>
+              <td class="min-w-36">
+                <bdi class="font-semibold">{{ order.customer }}</bdi>
+              </td>
+              <td class="min-w-40">
+                <bdi class="text-fg-muted">{{ order.address }}</bdi>
+              </td>
+              <td class="tabular-nums">{{ order.parcels }}</td>
+              <td>
+                <span
+                  class="inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap"
+                  [class]="looks[order.status]"
+                  >{{ t('status.' + order.status) }}</span
+                >
+              </td>
+              <td>
+                <div class="flex justify-end gap-1">
+                  @if (order.status === 'missed') {
+                    <button
+                      appButton
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      [attr.aria-label]="t('orders.again', { number: order.number })"
+                      [title]="t('orders.again', { number: order.number })"
+                      (click)="handleAgain(order)"
+                    >
+                      <svg lucideRotateCcw aria-hidden="true"></svg>
+                    </button>
+                  }
+                  <button
+                    appButton
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    [attr.aria-label]="t('orders.link', { number: order.number })"
+                    [title]="t('orders.link', { number: order.number })"
+                    (click)="handleLink(order)"
+                  >
+                    <svg lucideLink aria-hidden="true"></svg>
+                  </button>
+                  <button
+                    appButton
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    [attr.aria-label]="t('orders.remove', { number: order.number })"
+                    (click)="handleRemove(order)"
+                  >
+                    <svg lucideTrash2 aria-hidden="true"></svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            @for (line of [1, 2, 3, 4, 5, 6]; track line) {
+              <tr>
+                @for (column of columns; track column) {
+                  <td><app-skeleton class="w-3/4" /></td>
+                }
+                <td></td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </app-table>
+  }
+</div>

@@ -1,0 +1,121 @@
+<div *transloco="let t" class="flex flex-col gap-4 lg:h-[calc(100dvh-10.5rem)] lg:min-h-120 lg:flex-row-reverse">
+  <h1 class="sr-only">{{ t('nav.map') }}</h1>
+  @if (found.error() && !shown()) {
+    <app-load-failed (again)="found.reload()" />
+  } @else if (!shown()) {
+    <app-skeleton class="h-96 grow rounded-lg lg:h-auto" />
+  } @else {
+    <div class="relative min-w-0 grow">
+      <app-town-map
+        class="aspect-[10/7] w-full rounded-lg lg:aspect-auto lg:h-full"
+        isPressable
+        [label]="t('board.town')"
+        [pins]="pins()"
+        [routes]="routes()"
+        [vans]="vans()"
+        (pressed)="handlePin($event)"
+      />
+      @if (chosen(); as run) {
+        <p
+          role="status"
+          class="pointer-events-none absolute inset-x-3 top-3 mx-auto w-fit max-w-full rounded-md bg-fg px-4 py-2 text-center text-sm font-medium text-fg-inverse"
+        >
+          {{ t('board.press', { name: run.driver.name }) }}
+        </p>
+      }
+    </div>
+
+    <div class="flex flex-col gap-3 lg:w-80 lg:shrink-0 lg:overflow-y-auto">
+      @for (run of runs(); track run.driver.id) {
+        @let isChosen = chosen()?.driver?.id === run.driver.id;
+        <section class="rounded-lg border-2 bg-surface" [class]="isChosen ? 'border-fg' : 'border-transparent'">
+          <h2>
+            <button
+              type="button"
+              class="flex w-full cursor-pointer items-center gap-3 rounded-lg p-4 text-start focus-ring"
+              [attr.aria-pressed]="isChosen"
+              (click)="handleChoose(run.driver)"
+            >
+              <span
+                aria-hidden="true"
+                class="size-4 shrink-0 rounded-full"
+                [class]="colourOf(run.driver.colour).dot"
+              ></span>
+              <span class="min-w-0 grow">
+                <bdi class="block truncate font-bold text-fg">{{ run.driver.name }}</bdi>
+                <span class="block text-sm text-fg-muted">
+                  {{ t(run.driver.leftAt ? 'board.onRoad' : run.stops.length ? 'board.ready' : 'board.idle') }}
+                </span>
+              </span>
+              @if (run.stops.length) {
+                <span class="text-end text-sm text-fg">
+                  <span class="block font-semibold">{{ t('board.stops', { count: run.stops.length }) }}</span>
+                  <span class="text-fg-muted">{{ t('board.minutes', { count: run.minutes }) }}</span>
+                </span>
+              }
+            </button>
+          </h2>
+          @if (isChosen && run.stops.length) {
+            <ol class="flex flex-col px-4">
+              @for (stop of run.stops; track stop.id; let index = $index) {
+                <li class="flex items-center gap-3 border-t border-border py-2 text-sm">
+                  <span class="w-4 font-bold text-fg">{{ index + 1 }}</span>
+                  <span class="min-w-0 grow">
+                    <bdi class="block truncate text-fg">{{ stop.customer }}</bdi>
+                    <bdi class="block truncate text-fg-muted">{{ stop.address }}</bdi>
+                  </span>
+                  <button
+                    appButton
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    [attr.aria-label]="t('board.take', { customer: stop.customer })"
+                    (click)="handlePin(stop.id)"
+                  >
+                    <svg lucideX aria-hidden="true"></svg>
+                  </button>
+                </li>
+              }
+            </ol>
+            <div class="flex flex-wrap gap-2 p-4">
+              @if (!run.driver.leftAt) {
+                <button appButton type="button" [isBusy]="change.isBusy()" (click)="handleSend(run)">
+                  <svg lucideSend aria-hidden="true" class="rtl:-scale-x-100"></svg>
+                  {{ t('board.send') }}
+                </button>
+              }
+              @if (saving(run); as blocks) {
+                <button appButton type="button" variant="outline" (click)="handleBest(run)">
+                  <svg lucideRoute aria-hidden="true"></svg>
+                  {{ t('board.best', { count: blocks }) }}
+                </button>
+              }
+            </div>
+          }
+        </section>
+      } @empty {
+        <p class="rounded-lg bg-surface p-4 text-fg">{{ t('board.noDrivers') }}</p>
+      }
+      <section class="rounded-lg bg-surface p-4">
+        <h2 class="font-bold text-fg">{{ t('board.free', { count: free().length }) }}</h2>
+        @if (free().length) {
+          <ul class="mt-2 flex flex-col">
+            @for (order of free(); track order.id) {
+              <li>
+                <button
+                  type="button"
+                  class="flex w-full items-baseline gap-3 rounded-md py-1.5 text-start text-sm focus-ring enabled:cursor-pointer enabled:hover:bg-hover"
+                  [disabled]="!chosen()"
+                  (click)="handlePin(order.id)"
+                >
+                  <span class="font-mono text-fg-muted">{{ order.number }}</span>
+                  <bdi class="min-w-0 truncate text-fg">{{ order.customer }}</bdi>
+                </button>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+    </div>
+  }
+</div>

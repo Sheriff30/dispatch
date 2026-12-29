@@ -1,0 +1,79 @@
+<ng-container *transloco="let t">
+  <header class="mx-auto flex w-full max-w-7xl items-center justify-between gap-2 px-5 py-4">
+    <app-logo />
+    <div class="flex items-center gap-1">
+      <app-preferences />
+      <a appButton variant="ghost" routerLink="/auth/login" class="max-sm:hidden">{{ t('auth.login.title') }}</a>
+    </div>
+  </header>
+  <main class="grow">
+    <section class="mx-auto w-full max-w-7xl px-5 pt-2">
+      <div class="relative">
+        <!-- The posts it hangs from. -->
+        <span aria-hidden="true" class="absolute inset-y-0 start-[12%] w-3 bg-border-strong"></span>
+        <span aria-hidden="true" class="absolute inset-y-0 end-[12%] w-3 bg-border-strong"></span>
+        <app-road-sign class="relative">
+          <h1 class="max-w-4xl text-5xl leading-[1.02] font-extrabold text-balance sm:text-7xl rtl:leading-tight">
+            {{ t('landing.title') }}
+          </h1>
+          <div class="mt-6 flex flex-wrap items-end justify-between gap-6">
+            <p class="max-w-lg text-lg font-medium text-pretty">{{ t('landing.text') }}</p>
+            <a
+              routerLink="/demo"
+              class="flex h-13 items-center rounded-md bg-[oklch(0.86_0.17_87)] px-6 text-lg text-[oklch(0.2_0.05_160)] focus-ring hover:brightness-105"
+              >{{ t('landing.open') }}</a
+            >
+          </div>
+        </app-road-sign>
+        <div class="h-10 sm:h-16"></div>
+      </div>
+    </section>
+
+    <section class="mx-auto w-full max-w-7xl px-5">
+      <app-town-map
+        class="aspect-square w-full rounded-xl sm:aspect-[10/6]"
+        isPicking
+        [label]="t('landing.map')"
+        [pins]="pins()"
+        [routes]="routes()"
+        [vans]="vans()"
+        (picked)="handleDoor($event)"
+      />
+      <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 py-5">
+        <p role="status" class="font-display text-3xl font-extrabold text-fg">
+          {{ t('landing.blocks', { count: blocks() }) }}
+        </p>
+        <p class="grow text-fg-muted">{{ t('landing.press') }}</p>
+        <button
+          appButton
+          type="button"
+          size="lg"
+          class="h-12! px-6! text-md!"
+          [attr.aria-pressed]="isBest()"
+          (click)="isBest.set(!isBest())"
+        >
+          {{ t(isBest() ? 'landing.worst' : 'landing.best') }}
+        </button>
+      </div>
+    </section>
+
+    <section class="mx-auto w-full max-w-7xl px-5 py-20">
+      <ul class="grid gap-x-12 gap-y-12 md:grid-cols-3">
+        @for (part of parts; track part) {
+          <li class="border-t-8 border-accent pt-5">
+            <h2 class="font-display text-3xl font-extrabold text-balance text-fg">
+              {{ t('landing.parts.' + part + '.title') }}
+            </h2>
+            <p class="mt-2 text-lg text-pretty text-fg-muted">{{ t('landing.parts.' + part + '.text') }}</p>
+          </li>
+        }
+      </ul>
+      <div class="mt-14 flex flex-wrap gap-3">
+        <a appButton size="lg" routerLink="/demo" class="h-12! px-6! text-md!">{{ t('landing.open') }}</a>
+        <a appButton size="lg" variant="outline" routerLink="/auth/sign-up" class="h-12! px-6! text-md!">{{
+          t('auth.signUp.title')
+        }}</a>
+      </div>
+    </section>
+  </main>
+</ng-container>

@@ -1,0 +1,215 @@
+{
+  "app": {
+    "name": "Dispatch",
+    "skip": "Skip to content",
+    "toLight": "Use the light theme",
+    "toDark": "Use the dark theme"
+  },
+  "common": {
+    "close": "Close",
+    "cancel": "Cancel",
+    "retry": "Try again",
+    "notification": "Notification",
+    "page": "Page {page}",
+    "nextPage": "Next page",
+    "previousPage": "Previous page",
+    "pages": "Pages",
+    "loadFailed": "We couldn’t load this.",
+    "save": "Save",
+    "delete": "Delete"
+  },
+  "nav": {
+    "main": "Main menu",
+    "open": "Open the menu",
+    "settings": "Settings",
+    "map": "Map",
+    "orders": "Orders",
+    "drivers": "Drivers"
+  },
+  "account": {
+    "open": "{name}’s account",
+    "signOut": "Sign out",
+    "guest": "Guest",
+    "leaveDemo": "Leave the demo"
+  },
+  "landing": {
+    "title": "Six doors, one van, the short way round",
+    "text": "Dispatch puts your deliveries on a map, in the best order, and tells each customer how many stops away they are.",
+    "open": "Take the wheel",
+    "map": "A town with a delivery run. Press to add a door.",
+    "press": "Press any corner to add a door.",
+    "blocks": "{count} blocks | {count} block | {count} blocks",
+    "best": "Find the short way",
+    "worst": "Back to how it was",
+    "parts": {
+      "plan": {
+        "title": "Plan on the map",
+        "text": "Choose a driver, press the pins, and put the stops in the best order with one button."
+      },
+      "drive": {
+        "title": "A page for each driver",
+        "text": "The next address in big letters, and two buttons: delivered, or nobody home."
+      },
+      "track": {
+        "title": "“Three stops away”",
+        "text": "Each customer gets a link with their own delivery on it, and nobody else’s."
+      }
+    }
+  },
+  "auth": {
+    "name": "Your name",
+    "email": "Email",
+    "password": "Password",
+    "login": {
+      "title": "Sign in",
+      "text": "Welcome back. Sign in to continue.",
+      "submit": "Sign in",
+      "forgot": "Forgot your password?",
+      "new": "New here?"
+    },
+    "signUp": {
+      "title": "Create an account",
+      "text": "It takes a minute.",
+      "submit": "Create the account",
+      "have": "Already have an account?",
+      "confirm": "Check {email} for a link to confirm your account, then sign in."
+    },
+    "forgot": {
+      "title": "Reset your password",
+      "text": "Enter your email and we’ll send you a link to choose a new one.",
+      "submit": "Send the link",
+      "sent": "If there is an account for {email}, a link is on its way.",
+      "back": "Back to signing in"
+    },
+    "reset": {
+      "title": "Choose a new password",
+      "password": "New password",
+      "submit": "Save the password",
+      "again": "Send a new link"
+    }
+  },
+  "errors": {
+    "required": "This can’t be empty.",
+    "email": "Enter a valid email address.",
+    "minLength": "Use at least {minLength} characters.",
+    "maxLength": "Use {maxLength} characters at most.",
+    "badCredentials": "The email or password is incorrect.",
+    "weakPassword": "That password is too easy to guess. Try a longer one.",
+    "expiredLink": "This link has expired or was already used. Ask for a new one.",
+    "connection": "That didn’t go through. Check your connection and try again.",
+    "min": "{min} or more.",
+    "max": "{max} at most.",
+    "noPlace": "Press the map to show where the door is."
+  },
+  "settings": {
+    "text": "How the app looks and reads.",
+    "theme": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "language": "Language"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "It may have moved, or the address has a typo.",
+    "home": "Go home"
+  },
+  "demo": {
+    "title": "Demo",
+    "open": "Try the demo, no account needed",
+    "banner": "This is a demo only you can see.",
+    "loading": "Setting up your demo…",
+    "failed": "The demo couldn’t start",
+    "failedText": "Check your connection and try again."
+  },
+  "status": {
+    "waiting": "Waiting",
+    "on_way": "On the way",
+    "delivered": "Delivered",
+    "missed": "Nobody home"
+  },
+  "board": {
+    "town": "Map of the town",
+    "press": "Press the pins {name} should stop at",
+    "pin": "Order {number}, {customer}",
+    "onRoad": "On the road",
+    "ready": "Ready to go",
+    "idle": "Free",
+    "stops": "No stops | {count} stop | {count} stops",
+    "minutes": "now | about {count} minute | about {count} minutes",
+    "take": "Take {customer} off this run",
+    "send": "Send off",
+    "best": "Better order | Better order, saves {count} block | Better order, saves {count} blocks",
+    "free": "Every order has a driver | {count} order without a driver | {count} orders without a driver",
+    "noDrivers": "Add a driver to start planning."
+  },
+  "orders": {
+    "text": "Everything to deliver, newest first.",
+    "add": "New order",
+    "search": "Customer, address or number",
+    "all": "All",
+    "number": "Order",
+    "customer": "Customer",
+    "address": "Address",
+    "parcels": "Parcels",
+    "status": "Status",
+    "actions": "Actions",
+    "note": "Note for the driver",
+    "where": "Press the map where the door is",
+    "link": "Copy the customer’s link for {number}",
+    "copied": "Copied. Send it to the customer.",
+    "notCopied": "Your browser didn’t allow copying.",
+    "again": "Try {number} again",
+    "remove": "Delete order {number}",
+    "removeAsk": "Delete order {number}?",
+    "removeText": "It leaves the run too. This can’t be undone.",
+    "none": "Nothing matches",
+    "emptyTitle": "No orders yet"
+  },
+  "drivers": {
+    "text": "Each one has a page of their own. Send them the link: no app, no account.",
+    "add": "New driver",
+    "change": "Change the driver",
+    "name": "Name",
+    "plate": "Vehicle",
+    "colour": "Colour on the map",
+    "colourOf": "Colour {number}",
+    "atDepot": "At the depot",
+    "link": "Copy their link",
+    "copied": "Copied. Send it to the driver.",
+    "changeOf": "Change {name}",
+    "removeOf": "Delete {name}",
+    "removeAsk": "Delete {name}?",
+    "removeText": "What they carry goes back on the list.",
+    "emptyTitle": "No drivers yet",
+    "emptyText": "Add the first one, then give them their stops on the map."
+  },
+  "drive": {
+    "title": "Your run",
+    "hello": "Drive safely, {name}",
+    "next": "Next stop, order {number}",
+    "parcels": "{count} parcels | {count} parcel | {count} parcels",
+    "map": "The way to the next stop",
+    "delivered": "Delivered",
+    "missed": "Nobody home",
+    "after": "After that",
+    "notYet": "Your run is being planned",
+    "home": "All done. Back to the depot.",
+    "nothing": "Nothing to deliver yet",
+    "done": "No doors behind you yet. | {count} door behind you. | {count} doors behind you.",
+    "gone": "This link leads nowhere",
+    "goneText": "Ask the depot for a new one."
+  },
+  "track": {
+    "title": "Your delivery",
+    "order": "Order {number}",
+    "stops": "You are next | {count} stop away | {count} stops away",
+    "here": "At your door",
+    "with": "{driver} is bringing it.",
+    "waiting": "Getting it ready",
+    "soon": "You’ll see it on the map as soon as it leaves.",
+    "delivered": "Delivered",
+    "missed": "We missed you",
+    "gone": "No such order",
+    "goneText": "Check the link in your message."
+  }
+}

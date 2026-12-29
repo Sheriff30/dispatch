@@ -1,0 +1,61 @@
+<div *transloco="let t" class="mx-auto flex w-full max-w-4xl flex-col gap-6">
+  <app-page-header [title]="t('nav.drivers')" [text]="t('drivers.text')">
+    <button appButton type="button" (click)="handleForm()">
+      <svg lucidePlus aria-hidden="true"></svg>
+      {{ t('drivers.add') }}
+    </button>
+  </app-page-header>
+  @if (drivers.error()) {
+    <app-load-failed (again)="drivers.reload()" />
+  } @else if (!drivers.hasValue()) {
+    <app-skeleton class="h-60 rounded-lg" />
+  } @else {
+    <ul class="flex flex-col gap-3">
+      @for (driver of drivers.value(); track driver.id) {
+        <li class="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-lg bg-surface p-5">
+          <span aria-hidden="true" class="size-10 rounded-full" [class]="colourOf(driver.colour).dot"></span>
+          <span class="min-w-0 grow">
+            <bdi class="block truncate text-lg font-bold text-fg">{{ driver.name }}</bdi>
+            <span class="text-sm text-fg-muted">
+              <span class="me-3"
+                ><bdi class="font-mono">{{ driver.plate }}</bdi></span
+              >{{ t(driver.leftAt ? 'board.onRoad' : 'drivers.atDepot') }}
+            </span>
+          </span>
+          <span class="flex gap-1">
+            <button appButton type="button" variant="outline" (click)="handleLink(driver)">
+              <svg lucideLink aria-hidden="true"></svg>
+              {{ t('drivers.link') }}
+            </button>
+            <button
+              appButton
+              type="button"
+              variant="ghost"
+              size="icon"
+              [attr.aria-label]="t('drivers.changeOf', { name: driver.name })"
+              (click)="handleForm(driver)"
+            >
+              <svg lucidePencil aria-hidden="true"></svg>
+            </button>
+            <button
+              appButton
+              type="button"
+              variant="ghost"
+              size="icon"
+              [attr.aria-label]="t('drivers.removeOf', { name: driver.name })"
+              (click)="handleRemove(driver)"
+            >
+              <svg lucideTrash2 aria-hidden="true"></svg>
+            </button>
+          </span>
+        </li>
+      } @empty {
+        <li>
+          <app-empty [title]="t('drivers.emptyTitle')" [text]="t('drivers.emptyText')"
+            ><svg lucideTruck></svg
+          ></app-empty>
+        </li>
+      }
+    </ul>
+  }
+</div>

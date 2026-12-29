@@ -1,0 +1,48 @@
+<ng-container *transloco="let t">
+  <header class="mx-auto flex w-full max-w-5xl items-center justify-between p-4">
+    <app-logo />
+    <app-preferences />
+  </header>
+  <main class="mx-auto flex w-full max-w-5xl grow flex-col gap-5 px-4 pb-8">
+    @if (order(); as order) {
+      <app-road-sign>
+        <p class="text-base font-semibold sm:text-lg">{{ t('track.order', { number: order.number }) }}</p>
+        <h1 role="status" class="mt-2 text-4xl font-extrabold text-balance sm:text-6xl">
+          @switch (order.status) {
+            @case ('on_way') {
+              {{ isHere() ? t('track.here') : t('track.stops', { count: order.before.length }) }}
+            }
+            @default {
+              {{ t('track.' + order.status) }}
+            }
+          }
+        </h1>
+        <p class="mt-3 text-lg font-medium">
+          @if (order.status === 'on_way') {
+            {{ t('track.with', { driver: order.driver }) }}
+            @if (!isHere()) {
+              <span class="ms-3">{{ t('board.minutes', { count: minutes() }) }}</span>
+            }
+          } @else if (order.doneAt) {
+            {{ formats.date(order.doneAt, 'moment') }}
+          } @else {
+            {{ t('track.soon') }}
+          }
+        </p>
+      </app-road-sign>
+      <app-town-map
+        class="min-h-72 grow rounded-lg"
+        [label]="t('board.town')"
+        [pins]="pins()"
+        [vans]="vans()"
+        [focus]="inView()"
+      />
+    } @else if (found.error()) {
+      <app-load-failed (again)="found.reload()" />
+    } @else if (order() === null) {
+      <app-empty class="m-auto" [title]="t('track.gone')" [text]="t('track.goneText')" />
+    } @else {
+      <app-spinner class="m-auto size-8 text-accent" />
+    }
+  </main>
+</ng-container>
